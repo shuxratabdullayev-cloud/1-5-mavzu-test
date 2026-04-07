@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Buxgalteriya Test Simulyatori</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-50 min-h-screen font-sans text-slate-800 flex flex-col items-center py-12 px-4">
+    
+    <div id="app" class="w-full max-w-2xl"></div>
+
+    <script>
+        const topics = [
+            "Korxona Ochish",
+            "Kassa Operatsiyalari",
+            "Bank Hisobraqami",
+            "Kreditorlar",
+            "Debitorlar"
+        ];
+
+        const questionsData = {
+          "Korxona Ochish": [
+            { q: "Qaysi xatti-harakat qonunga zid?", options: ["Jismoniy shaxs ta'sis etishi", "Yagona MChJ ta'sis etishi", "Xorijiy shaxs ta'sis etishi", "Aksiyadorlik jamiyati tuzishi"], answer: 1 },
+            { q: "Oilaviy korxonada qaysi xususiyat noto'g'ri aks ettirilgan?", options: ["Mulkiy javobgarlik cheklanganligi", "Subsidiar mulkiy javobgarligi", "Shaxsiy mulki bilan javobgarligi", "Barcha a'zolarning javobgarligi"], answer: 0 },
+            { q: "Qayta ro'yxatdan o'tish holatlarida qaysi biri to'g'ri emas?", options: ["Manzil o'zgarganda xabarnoma yetarli", "Ustav fondi o'zgarganda tasdiqlanadi", "Ta'sischi o'zgarganda qayta ro'yxatlanadi", "Qarz bo'lsa faoliyat to'xtatiladi"], answer: 3 },
+            { q: "Qaysi hujjat MChJ davlat ro'yxatidan o'tishida talab qilinmaydi?", options: ["Muassislar yig'ilishining bayonnomasi", "Korxonaning yagona ta'sis shartnomasi", "Yakka ta'sischining yagona qarori", "Bosh buxgalterning shaxsiy kafilligi"], answer: 3 },
+            { q: "Ustav kapitali e'lon qilinganda qanday o'tkazma beriladi?", options: ["Debet 4610 Kredit 8330", "Debet 5110 Kredit 4610", "Debet 8330 Kredit 4610", "Debet 5010 Kredit 8330"], answer: 0 },
+            { q: "Muassis tovar bilan hissa kiritganda qaysi o'tkazma to'g'ri?", options: ["Debet 2910 Kredit 4610", "Debet 1010 Kredit 4610", "Debet 0110 Kredit 8330", "Debet 4610 Kredit 2910"], answer: 0 },
+            { q: "Asbob-uskuna bilan hissa kiritilganda qanday buxgalteriya o'tkazmasi beriladi?", options: ["Debet 0120 Kredit 4610", "Debet 4610 Kredit 0120", "Debet 0120 Kredit 8330", "Debet 8330 Kredit 0120"], answer: 0 },
+            { q: "MChJni onlayn ochishda davlat boji 337,500 so'm. Offlaynga nisbatan qancha tejaladi?", options: ["O'ttiz yetti ming besh yuz", "O'ttiz uch ming besh yuz", "Qirq yetti ming besh yuz", "Ellik yetti ming besh yuz"], answer: 0 },
+            { q: "Ustav fondi 100 mln so'm. 60% pul, 40% tovar kiritildi. Tovar summasi qancha?", options: ["Qirq million so'm miqdorida", "Oltmish million so'm miqdorida", "O'ttiz million so'm miqdorida", "Ellik million so'm miqdorida"], answer: 0 },
+            { q: "Ustav fondi 30 mln so'm. 25 mln tovar, qolgani pul. Pul hissasi qancha?", options: ["Besh million so'm pulda", "O'n million so'm pulda", "Yetti million so'm pulda", "To'rt million so'm pulda"], answer: 0 }
+          ],
+          "Kassa Operatsiyalari": [
+            { q: "Qaysi kassa amaliyoti qonunchilikka zid hisoblanadi?", options: ["Naqd tushumdan oylik berish", "Tushumni bankka topshirish", "Xodimga qarzini qaytarish", "Xaridorga pulni qaytarish"], answer: 0 },
+            { q: "Kassa daftarini yuritishda qaysi qoida noto'g'ri ko'rsatilgan?", options: ["O'chirishga ruxsat bor", "Har kuni to'ldiriladi", "Bosh buxgalter imzolaydi", "Kassir o'zi imzo qo'yadi"], answer: 0 },
+            { q: "Kassa limiti qachon qonunan nolga teng deb hisoblanadi?", options: ["Ma'lumotnoma topshirilmaganda", "Kunlik tushum oshib ketganda", "Kassa kitobi yuritilmaganda", "Inkassator pulni olmaganda"], answer: 0 },
+            { q: "Kirim kassa orderi yuzasidan qaysi xatti-harakat noto'g'ri?", options: ["Bilet o'rniga KKO berish", "KKO o'rniga bilet berish", "KKO bilan tushum olish", "Chek bilan tushum olish"], answer: 0 },
+            { q: "Xodimga kassadan ish haqi berilganda qanday o'tkazma qilinadi?", options: ["Debet 6710 Kredit 5010", "Debet 5010 Kredit 6710", "Debet 6710 Kredit 5110", "Debet 5110 Kredit 6710"], answer: 0 },
+            { q: "Bankdan kassaga pul kelib tushganda qanday o'tkazma beriladi?", options: ["Debet 5010 Kredit 5110", "Debet 5110 Kredit 5010", "Debet 5010 Kredit 5710", "Debet 5710 Kredit 5010"], answer: 0 },
+            { q: "Kassadan inkassatorga naqd pul berilganda qaysi o'tkazma to'g'ri?", options: ["Debet 5710 Kredit 5010", "Debet 5010 Kredit 5710", "Debet 5110 Kredit 5710", "Debet 5710 Kredit 5110"], answer: 0 },
+            { q: "Kassada 500,000 so'm kamomad aniqlandi. U qanday undiriladi?", options: ["Kassirdan to'liq undiriladi", "Rahbardan to'liq undiriladi", "Buxgalterdan qisman olinadi", "Xarajatga to'liq yoziladi"], answer: 0 },
+            { q: "Kunlik tushum 20 BHM dan oshsa, pul necha kunda bankka topshiriladi?", options: ["Har kuni topshirilishi shart", "Ikki kunda topshirish kerak", "Uch kunda topshirilishi shart", "Hafta oxirida topshiriladi"], answer: 0 },
+            { q: "Kassa tartibini buzganlik uchun 15 BHM jarima qachon qo'llanadi?", options: ["Kassa tartibi buzulganida", "Chek daftari yo'qolganda", "Hisobot kechikib ketganda", "Ish haqi kechiktirilganda"], answer: 0 }
+          ],
+          "Bank Hisobraqami": [
+            { q: "Xato o'tkazmani qaytarishda qaysi usul umuman noto'g'ri?", options: ["Bank to'lovni avtomat bekor qiladi", "Oluvchi roziligi bilan qaytariladi", "Sud qarori orqali qaytarib olinadi", "Xato yozilgan xat bilan qaytariladi"], answer: 0 },
+            { q: "2-son kartotekada birinchi navbatda to'lanadiganlarga qaysi biri kirmaydi?", options: ["Bank krediti to'lovi birinchi navbatda", "Byudjetga to'lov birinchi navbatda", "Ish haqi to'lovi birinchi navbatda", "Aliment to'lovi ham birinchi navbatda"], answer: 0 },
+            { q: "Bank ko'chirmasidagi xatolik haqida bankka qachon xabar berish shart?", options: ["Olingan kundan ikki ish kunida", "Olingan kundan uch ish kunida", "Olingan kundan besh ish kunida", "Olingan kundan o'n ish kunida"], answer: 0 },
+            { q: "Byudjetga to'lovlar muddatlaridan qaysi biri xato ko'rsatilgan?", options: ["Foyda solig'i yigirmasida to'lanadi", "Foyda solig'i barvaqt to'lanadi", "QQS yigirma beshida to'lanadi", "Ijtimoiy soliq uch kunda"], answer: 0 },
+            { q: "Xaridordan hisobraqamga to'lov kelib tushganda qanday o'tkazma beriladi?", options: ["Debet 5110 Kredit 4010", "Debet 5110 Kredit 6010", "Debet 4010 Kredit 5110", "Debet 6010 Kredit 5110"], answer: 0 },
+            { q: "Yetkazib beruvchiga bank orqali to'lov qilinganda qaysi o'tkazma to'g'ri?", options: ["Debet 6010 Kredit 5110", "Debet 5110 Kredit 6010", "Debet 4010 Kredit 5110", "Debet 5110 Kredit 4010"], answer: 0 },
+            { q: "Bank xizmatlari uchun komissiya yechib olinganda qanday o'tkazma beriladi?", options: ["Debet 9430 Kredit 5110", "Debet 5110 Kredit 9430", "Debet 9420 Kredit 5110", "Debet 5110 Kredit 9420"], answer: 0 },
+            { q: "Hisobda 5 mln bor. Soliq qarzi 7 mln, ish haqi 3 mln. Soliqqa necha pul yechiladi?", options: ["Uch yarim million so'm", "Bir yarim million so'm", "Ikki yarim million so'm", "To'rt yarim million so'm"], answer: 0 },
+            { q: "Kechiktirib bo'lmaydigan ehtiyojlar uchun limit (umumiy holatda) qancha?", options: ["O'tgan oy tushumining besh foizi", "O'tgan oy tushumining o'n foizi", "Joriy oy tushumining besh foizi", "Joriy oy tushumining o'n foizi"], answer: 0 },
+            { q: "Xato o'tkazilgan pul bo'yicha e'tirozni ko'rib chiqishning umumiy muddati qancha?", options: ["O'ttiz kalendar kunida ko'riladi", "Yigirma kalendar kunida ko'riladi", "O'n besh kalendar kunida ko'riladi", "O'n kalendar kunida ko'riladi"], answer: 0 }
+          ],
+          "Kreditorlar": [
+            { q: "Kreditorlik qarzi (majburiyat) qaysi holatda yuzaga kelmaydi?", options: ["Shartnoma imzolangan vaqtda", "Tovar qabul qilingan vaqtda", "Avans to'lovi olingan vaqtda", "Xizmat ko'rsatilgan vaqtda"], answer: 0 },
+            { q: "Da'vo muddati nima maqsadda belgilangan?", options: ["Qarzni qonuniy undirib olishga", "Shartnomani tezroq bekor qilishga", "Avans to'lovini qaytarib berishga", "Soliq qarzini yopib yuborishga"], answer: 0 },
+            { q: "Kreditorlik qarzi qachon korxona uchun boshqa daromadga aylanadi?", options: ["Da'vo muddati o'tib ketganda", "Avans to'lovi qabul qilinganda", "Tovar muddatida berilmaganda", "Shartnoma bekor qilinganida"], answer: 0 },
+            { q: "Kreditor qarzlarni tasniflashda qaysi fikr noto'g'ri hisoblanadi?", options: ["Olingan avanslar daromad hisoblanadi", "Uzoq muddatli qarzlar yettimingda", "Joriy majburiyatlar oltimingda turadi", "Yetkazib beruvchi qarzi majburiyatdir"], answer: 0 },
+            { q: "Yetkazib beruvchidan materiallar qabul qilinganda qanday o'tkazma beriladi?", options: ["Debet 1010 Kredit 6010", "Debet 6010 Kredit 1010", "Debet 1010 Kredit 4010", "Debet 4010 Kredit 1010"], answer: 0 },
+            { q: "Muddati o'tgan kreditorlik qarzi hisobdan chiqarilganda qaysi o'tkazma to'g'ri?", options: ["Debet 6010 Kredit 9360", "Debet 9360 Kredit 6010", "Debet 6010 Kredit 9430", "Debet 9430 Kredit 6010"], answer: 0 },
+            { q: "Xaridordan tovarlar uchun bo'nak (avans) olinganda qanday o'tkazma beriladi?", options: ["Debet 5110 Kredit 6310", "Debet 6310 Kredit 5110", "Debet 5110 Kredit 4010", "Debet 4010 Kredit 5110"], answer: 0 },
+            { q: "Muddati 100 kun kechiksa, 0.4% dan hisoblangan penya maksimal qancha bo'ladi?", options: ["Asosiy qarzning ellik foizi", "Asosiy qarzning qirq foizi", "Asosiy qarzning o'ttiz foizi", "Asosiy qarzning yuz foizi"], answer: 0 },
+            { q: "11.2 mln so'mlik tovar (QQS 12% ichida) bo'lsa, QQS summasi qancha?", options: ["Bir butun ikki million", "Ikki butun ikki million", "Bir butun to'rt million", "Nol butun sakkiz million"], answer: 0 },
+            { q: "50 mln so'm umidsiz qarz kechilganda, foyda solig'ida qaysi bazaga o'tadi?", options: ["Boshqa daromadlar tarkibiga tushadi", "Moliyaviy faoliyat daromadiga tushadi", "Asosiy faoliyat daromadiga tushadi", "Favqulodda foyda tarkibiga tushadi"], answer: 0 }
+          ],
+          "Debitorlar": [
+            { q: "Debitorlik qarzi tushunchasiga nisbatan qaysi holat mutlaqo noto'g'ri?", options: ["Olingan avanslar debitor qarzdir", "Berilgan avanslar debitor qarzdir", "Xaridor qarzi debitor qarzdir", "Ishchi qarzi debitor qarzdir"], answer: 0 },
+            { q: "Solishtirma dalolatnoma (Akt sverki) amaliyotda asosan nima uchun tuziladi?", options: ["Qarz qoldig'ini tasdiqlash uchun", "Soliq organiga topshirish uchun", "Kassa kitobini to'ldirish uchun", "Bankdan kredit olish uchun"], answer: 0 },
+            { q: "Dargumon qarzning umidsiz qarzdan asosiy yuridik farqi nimada?", options: ["Da'vo muddati hali o'tmagan", "Da'vo muddati butunlay o'tgan", "Mijoz rasman bankrot bo'lgan", "Qarz zaxirasi to'liq ishlatilgan"], answer: 0 },
+            { q: "Sudga murojaat qilishdan oldin korxona qaysi amalni bajarishi qat'iy shart?", options: ["Rasmiy talabnoma yuborish shart", "Soliq idorasiga xabar berish", "Bank hisobini muzlatib qo'yish", "Dargumon qarz zaxirasi tuzish"], answer: 0 },
+            { q: "Umidsiz qarzni zaxira (4910) hisobidan o'chirishda qanday o'tkazma beriladi?", options: ["Debet 4910 Kredit 4010", "Debet 9430 Kredit 4010", "Debet 4010 Kredit 4910", "Debet 4010 Kredit 9430"], answer: 0 },
+            { q: "Yil oxirida dargumon qarzlar zaxirasi yaratilganda qaysi o'tkazma to'g'ri?", options: ["Debet 9430 Kredit 4910", "Debet 4910 Kredit 9430", "Debet 9430 Kredit 4010", "Debet 4010 Kredit 9430"], answer: 0 },
+            { q: "Xaridorga tovar sotildi va u qarz bo'lib qoldi. O'tkazma qanday?", options: ["Debet 4010 Kredit 9020", "Debet 9020 Kredit 4010", "Debet 4010 Kredit 5110", "Debet 5110 Kredit 4010"], answer: 0 },
+            { q: "Yillik savdo 365 mln, qarz 90 mln. Qarzni o'rtacha undirish davri qancha?", options: ["To'qson kunni tashkil etadi", "Oltmish kunni tashkil etadi", "O'ttiz kunni tashkil etadi", "Yuz yigirma kunni tashkil"], answer: 0 },
+            { q: "Mollar jo'natilgach, necha kunda pul tushmasa ma'muriy javobgarlik xavfi boshlanadi?", options: ["To'qson kundan keyin boshlanadi", "Oltmish kundan keyin boshlanadi", "O'ttiz kundan keyin boshlanadi", "Yuz yigirma kundan boshlanadi"], answer: 0 },
+            { q: "Qonunchilik bo'yicha mijoz talabnomaga (pretenziya) necha kunda javob berishi shart?", options: ["O'n besh kunda javoblanadi", "O'ttiz kunda javoblanadi", "Yigirma kunda javoblanadi", "O'n kunda javob qaytariladi"], answer: 0 }
+          ]
+        };
+
+        // Icons SVG strings
+        const icons = {
+            book: `<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mx-auto"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path></svg>`,
+            arrowRight: `<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>`,
+            check: `<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-green-500"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>`,
+            x: `<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-red-500"><circle cx="12" cy="12" r="10"></circle><line x1="15" y1="9" x2="9" y2="15"></line><line x1="9" y1="9" x2="15" y2="15"></line></svg>`,
+            award: `<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mx-auto mb-6"><circle cx="12" cy="8" r="7"></circle><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"></polyline></svg>`,
+            rotate: `<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path><path d="M3 3v5h5"></path></svg>`
+        };
+
+        // State variables
+        let activeTopic = null;
+        let currentQuestions = [];
+        let currentIndex = 0;
+        let score = 0;
+        let showResults = false;
+        let selectedAnswer = null;
+        let isAnswered = false;
+
+        function shuffleOptions(question) {
+            const opts = question.options.map((opt, i) => ({ text: opt, isCorrect: i === question.answer }));
+            for (let i = opts.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [opts[i], opts[j]] = [opts[j], opts[i]];
+            }
+            return opts;
+        }
+
+        window.startTest = function(topic) {
+            activeTopic = topic;
+            currentQuestions = questionsData[topic].map(q => ({
+                ...q,
+                shuffledOptions: shuffleOptions(q)
+            }));
+            currentIndex = 0;
+            score = 0;
+            showResults = false;
+            selectedAnswer = null;
+            isAnswered = false;
+            render();
+        };
+
+        window.handleAnswer = function(optionIndex) {
+            if (isAnswered) return;
+            selectedAnswer = optionIndex;
+            isAnswered = true;
+            
+            if (currentQuestions[currentIndex].shuffledOptions[optionIndex].isCorrect) {
+                score++;
+            }
+            render();
+        };
+
+        window.nextQuestion = function() {
+            if (currentIndex < currentQuestions.length - 1) {
+                currentIndex++;
+                selectedAnswer = null;
+                isAnswered = false;
+            } else {
+                showResults = true;
+            }
+            render();
+        };
+
+        window.resetSimulator = function() {
+            activeTopic = null;
+            currentQuestions = [];
+            currentIndex = 0;
+            score = 0;
+            showResults = false;
+            selectedAnswer = null;
+            isAnswered = false;
+            render();
+        };
+
+        function renderMenu() {
+            let topicsHtml = topics.map(topic => `
+                <button onclick="startTest('${topic}')" class="w-full flex items-center justify-between p-4 rounded-xl border border-slate-200 hover:border-indigo-500 hover:bg-indigo-50 transition-all duration-200 text-left group">
+                    <span class="font-semibold text-slate-700 group-hover:text-indigo-700">${topic}</span>
+                    <span class="text-slate-400 group-hover:text-indigo-500">${icons.arrowRight}</span>
+                </button>
+            `).join('');
+
+            return `
+                <div class="bg-white rounded-2xl shadow-xl overflow-hidden border border-slate-100 p-8 w-full">
+                    <div class="flex items-center justify-center mb-6 text-indigo-600">
+                        ${icons.book}
+                    </div>
+                    <h1 class="text-3xl font-bold text-center mb-2 text-slate-900">Buxgalteriya Simulyatori</h1>
+                    <p class="text-center text-slate-500 mb-8">Amaliyotchilar uchun 50 ta maxsus topshiriq. Mavzuni tanlang va bilimingizni sinang.</p>
+                    <div class="grid gap-4">
+                        ${topicsHtml}
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderResults() {
+            const percentage = Math.round((score / currentQuestions.length) * 100);
+            const colorClass = percentage >= 70 ? 'text-green-500' : 'text-amber-500';
+            
+            return `
+                <div class="bg-white rounded-2xl shadow-xl p-8 text-center border border-slate-100 w-full max-w-md mx-auto">
+                    <div class="${colorClass}">${icons.award}</div>
+                    <h2 class="text-2xl font-bold mb-2">Natija: ${activeTopic}</h2>
+                    <p class="text-slate-500 mb-6">Siz ${currentQuestions.length} ta savoldan ${score} tasiga to'g'ri javob berdingiz.</p>
+                    <div class="text-4xl font-black mb-8 text-slate-900">${percentage}%</div>
+                    <button onclick="resetSimulator()" class="w-full flex items-center justify-center gap-2 bg-indigo-600 hover:bg-indigo-700 text-white font-semibold py-3 px-6 rounded-xl transition-colors">
+                        ${icons.rotate} Bosh sahifaga qaytish
+                    </button>
+                </div>
+            `;
+        }
+
+        function renderQuiz() {
+            const currentQ = currentQuestions[currentIndex];
+            const progress = ((currentIndex) / currentQuestions.length) * 100;
+
+            let optionsHtml = currentQ.shuffledOptions.map((opt, idx) => {
+                let btnClass = "w-full text-left p-4 rounded-xl border-2 transition-all duration-200 font-medium ";
+                let iconHtml = '';
+
+                if (!isAnswered) {
+                    btnClass += "border-slate-200 hover:border-indigo-400 hover:bg-indigo-50 text-slate-700 cursor-pointer";
+                } else {
+                    btnClass += " cursor-default";
+                    if (opt.isCorrect) {
+                        btnClass += " border-green-500 bg-green-50 text-green-800";
+                        iconHtml = icons.check;
+                    } else if (idx === selectedAnswer) {
+                        btnClass += " border-red-500 bg-red-50 text-red-800";
+                        iconHtml = icons.x;
+                    } else {
+                        btnClass += " border-slate-200 bg-slate-50 text-slate-400 opacity-60";
+                    }
+                }
+
+                return `
+                    <button onclick="handleAnswer(${idx})" ${isAnswered ? 'disabled' : ''} class="${btnClass}">
+                        <div class="flex justify-between items-center">
+                            <span>${opt.text}</span>
+                            ${iconHtml}
+                        </div>
+                    </button>
+                `;
+            }).join('');
+
+            const btnStateClass = isAnswered 
+                ? 'bg-indigo-600 hover:bg-indigo-700 text-white shadow-md cursor-pointer' 
+                : 'bg-slate-100 text-slate-400 cursor-not-allowed';
+            
+            const btnText = currentIndex === currentQuestions.length - 1 ? "Natijani ko'rish" : "Keyingi savol";
+
+            return `
+                <div class="bg-white rounded-2xl shadow-xl overflow-hidden border border-slate-100 flex flex-col w-full">
+                    <div class="bg-indigo-600 p-6 text-white flex justify-between items-center">
+                        <h2 class="font-semibold">${activeTopic}</h2>
+                        <span class="bg-indigo-800 bg-opacity-50 px-3 py-1 rounded-full text-sm font-medium">
+                            Savol: ${currentIndex + 1} / ${currentQuestions.length}
+                        </span>
+                    </div>
+
+                    <div class="w-full bg-slate-200 h-1.5">
+                        <div class="bg-indigo-400 h-1.5 transition-all duration-300" style="width: ${progress}%"></div>
+                    </div>
+
+                    <div class="p-8 flex-grow">
+                        <h3 class="text-xl font-bold text-slate-800 mb-8 leading-relaxed">
+                            ${currentQ.q}
+                        </h3>
+                        <div class="grid gap-3">
+                            ${optionsHtml}
+                        </div>
+                    </div>
+
+                    <div class="p-6 border-t border-slate-100 flex justify-end">
+                        <button onclick="nextQuestion()" ${!isAnswered ? 'disabled' : ''} class="flex items-center gap-2 font-semibold py-3 px-6 rounded-xl transition-all ${btnStateClass}">
+                            ${btnText} ${icons.arrowRight}
+                        </button>
+                    </div>
+                </div>
+            `;
+        }
+
+        function render() {
+            const app = document.getElementById('app');
+            if (!activeTopic) {
+                app.innerHTML = renderMenu();
+            } else if (showResults) {
+                app.innerHTML = renderResults();
+            } else {
+                app.innerHTML = renderQuiz();
+            }
+        }
+
+        // Initialize application
+        render();
+    </script>
+</body>
+</html>
